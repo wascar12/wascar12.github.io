@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Préstamos: Cuota Mensual e Intereses | CalculaFácil</title>
+<meta name="description" content="Calcula la cuota mensual de un préstamo, el total a pagar y los intereses según el monto, la tasa anual y el plazo.">
+<link rel="canonical" href="https://wascar12.github.io/calculadora-de-prestamos.html">
+<meta property="og:title" content="Calculadora de Préstamos: Cuota Mensual e Intereses"><meta property="og:description" content="Calcula la cuota mensual de un préstamo, el total a pagar y los intereses según el monto, la tasa anual y el plazo."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/calculadora-de-prestamos.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de préstamos</h1><p class="lead">Descubre cuánto pagarás cada mes por un préstamo personal, de auto o hipotecario.</p>
+<section class="tool">
+<div class="row"><label>Monto del préstamo<input id="c" type="number" value="10000"></label><label>Tasa de interés anual (%)<input id="i" type="number" value="12" step="0.1"></label><label>Plazo (meses)<input id="n" type="number" value="24"></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>¿Cómo se calcula la cuota?</h2>
+<p>Se usa el sistema francés, el más común: pagas la misma cuota todos los meses. Cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>), donde C es el monto, i la tasa mensual (tasa anual ÷ 12) y n el número de meses.</p>
+<h2>Ejemplo</h2>
+<p>10.000 al 12% anual durante 24 meses: la tasa mensual es 1%, la cuota sale en <b>470,73</b> y pagas unos 1.297 de intereses.</p>
+<h2>Consejos</h2>
+<ul><li>Un plazo más largo baja la cuota pero aumenta los intereses totales.</li><li>Compara siempre la tasa anual efectiva y las comisiones del banco.</li></ul>
+<p class="small">Resultado orientativo: no incluye seguros, comisiones ni impuestos. No es asesoramiento financiero.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="conversor-de-unidades.html"><h3>Conversor de unidades</h3><p>Metros, pies, libras, kilos, grados Celsius y Fahrenheit.</p></a><a class="card" href="calculadora-de-propinas.html"><h3>Calculadora de propinas</h3><p>Calcula la propina y cuánto paga cada persona.</p></a><a class="card" href="calculadora-de-impuestos.html"><h3>Calculadora de IVA / ITBIS</h3><p>Agrega o quita el impuesto (IVA, ITBIS) de un precio.</p></a><a class="card" href="calculadora-de-horas.html"><h3>Calculadora de horas trabajadas</h3><p>Horas entre entrada y salida, con descanso y pago.</p></a><a class="card" href="calculadora-de-promedio.html"><h3>Calculadora de promedio</h3><p>Promedio simple o ponderado de notas y calificaciones.</p></a><a class="card" href="numero-aleatorio.html"><h3>Generador de números aleatorios</h3><p>Números al azar para sorteos, rifas y juegos.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f=n=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const c=+$('c').value,r=+$('i').value/1200,n=Math.round(+$('n').value);if(!c||!n){$('r').textContent='Introduce monto y plazo';return}
+ const q=r?c*r/(1-Math.pow(1+r,-n)):c/n;$('r').innerHTML=`Cuota mensual: <strong>${f(q)}</strong><br>Total a pagar: ${f(q*n)} · Intereses: ${f(q*n-c)}`}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
