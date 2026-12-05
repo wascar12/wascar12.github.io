@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Regla de Tres Simple (Directa e Inversa) | CalculaFácil</title>
+<meta name="description" content="Resuelve una regla de tres simple directa o inversa online. Introduce tres valores y obtén el cuarto con la explicación.">
+<link rel="canonical" href="https://wascar12.github.io/regla-de-tres.html">
+<meta property="og:title" content="Calculadora de Regla de Tres Simple (Directa e Inversa)"><meta property="og:description" content="Resuelve una regla de tres simple directa o inversa online. Introduce tres valores y obtén el cuarto con la explicación."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/regla-de-tres.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de regla de tres</h1><p class="lead">Si A es a B, ¿C es a cuánto? Introduce tres valores y obtén el cuarto al momento.</p>
+<section class="tool">
+<div class="row"><label>Tipo<select id="t"><option value="d">Directa (más → más)</option><option value="i">Inversa (más → menos)</option></select></label></div>
+<div class="row"><label>Si A =<input id="a" type="number" value="3"></label><label>corresponde a B =<input id="b" type="number" value="12"></label></div>
+<div class="row"><label>entonces C =<input id="c" type="number" value="5"></label><label>corresponde a X =<input id="x" disabled placeholder="?"></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>¿Qué es la regla de tres?</h2>
+<p>Es un método para hallar un valor desconocido cuando conoces tres valores relacionados de forma proporcional.</p>
+<h2>Regla de tres directa</h2>
+<p>Se usa cuando, si una cantidad aumenta, la otra también. Ejemplo: si 3 kg de manzanas cuestan 12, ¿cuánto cuestan 5 kg? X = 12 × 5 ÷ 3 = <b>20</b>.</p>
+<h2>Regla de tres inversa</h2>
+<p>Se usa cuando, si una cantidad aumenta, la otra disminuye. Ejemplo: si 3 obreros tardan 12 días, ¿cuánto tardan 5 obreros? X = 3 × 12 ÷ 5 = <b>7,2 días</b>.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo sé si es directa o inversa?</summary><p>Pregúntate: si duplico una cantidad, ¿la otra se duplica (directa) o se reduce a la mitad (inversa)?</p></details>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a><a class="card" href="calculadora-imc.html"><h3>Calculadora de IMC</h3><p>Calcula tu índice de masa corporal y su clasificación.</p></a><a class="card" href="interes-compuesto.html"><h3>Calculadora de interés compuesto</h3><p>Simula el crecimiento de un ahorro con aportes mensuales.</p></a><a class="card" href="contador-de-palabras.html"><h3>Contador de palabras y caracteres</h3><p>Palabras, caracteres, frases y tiempo de lectura de tu texto.</p></a><a class="card" href="generador-de-contrasenas.html"><h3>Generador de contraseñas seguras</h3><p>Crea contraseñas aleatorias y robustas en tu navegador.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f=n=>Number(n).toLocaleString('es',{maximumFractionDigits:4});
+function calc(){const a=+$('a').value,b=+$('b').value,c=+$('c').value,d=$('t').value==='d';
+ if(!(d?a:c)){$('r').textContent='Introduce valores distintos de 0';return}
+ const x=d?b*c/a:a*b/c;$('x').value=f(x);
+ $('r').innerHTML=`X = ${d?`(${f(b)} × ${f(c)}) ÷ ${f(a)}`:`(${f(a)} × ${f(b)}) ÷ ${f(c)}`} = <strong>${f(x)}</strong>`}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
