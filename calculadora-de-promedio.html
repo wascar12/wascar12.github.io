@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Promedio de Notas (Simple y Ponderado) | CalculaFácil</title>
+<meta name="description" content="Calcula el promedio de tus notas o calificaciones, simple o ponderado con porcentajes o créditos.">
+<link rel="canonical" href="https://wascar12.github.io/calculadora-de-promedio.html">
+<meta property="og:title" content="Calculadora de Promedio de Notas (Simple y Ponderado)"><meta property="og:description" content="Calcula el promedio de tus notas o calificaciones, simple o ponderado con porcentajes o créditos."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/calculadora-de-promedio.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de promedio</h1><p class="lead">Escribe tus notas y, si quieres, el peso de cada una.</p>
+<section class="tool">
+<div class="row"><label>Notas (separadas por comas)<input id="n" value="85, 90, 78, 92"></label></div>
+<div class="row"><label>Pesos opcionales (%, créditos…)<input id="w" placeholder="Ej: 20, 30, 20, 30"></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>Promedio simple</h2>
+<p>Suma todas las notas y divide entre cuántas hay: (85 + 90 + 78 + 92) ÷ 4 = <b>86,25</b>.</p>
+<h2>Promedio ponderado</h2>
+<p>Cuando cada nota vale distinto (por ejemplo, el examen final vale más), multiplica cada nota por su peso, suma los resultados y divide entre la suma de los pesos.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="numero-aleatorio.html"><h3>Generador de números aleatorios</h3><p>Números al azar para sorteos, rifas y juegos.</p></a><a class="card" href="convertir-mayusculas-minusculas.html"><h3>Convertir mayúsculas y minúsculas</h3><p>Pasa tu texto a MAYÚSCULAS, minúsculas o Tipo Título.</p></a><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const L=s=>s.split(/[,;\s]+/).map(x=>parseFloat(x.replace(',','.'))).filter(x=>!isNaN(x));
+function calc(){const n=L($('n').value),w=L($('w').value);if(!n.length){$('r').textContent='Escribe al menos una nota';return}
+ const f=x=>x.toLocaleString('es',{maximumFractionDigits:2});let s=`Promedio simple: <strong>${f(n.reduce((a,b)=>a+b)/n.length)}</strong> (${n.length} notas)`;
+ if(w.length===n.length){const sw=w.reduce((a,b)=>a+b);if(sw)s+=`<br>Promedio ponderado: <strong>${f(n.reduce((a,b,i)=>a+b*w[i],0)/sw)}</strong>`}
+ else if(w.length)s+='<br><span class="small">Pon un peso por cada nota para el ponderado.</span>';$('r').innerHTML=s}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
