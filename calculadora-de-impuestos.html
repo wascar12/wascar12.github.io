@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de IVA e ITBIS: Agregar o Quitar Impuesto | CalculaFácil</title>
+<meta name="description" content="Calcula el precio con impuesto o sin impuesto (IVA, ITBIS) con el porcentaje que elijas. Ideal para facturas y precios.">
+<link rel="canonical" href="https://wascar12.github.io/calculadora-de-impuestos.html">
+<meta property="og:title" content="Calculadora de IVA e ITBIS: Agregar o Quitar Impuesto"><meta property="og:description" content="Calcula el precio con impuesto o sin impuesto (IVA, ITBIS) con el porcentaje que elijas. Ideal para facturas y precios."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/calculadora-de-impuestos.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de IVA / ITBIS</h1><p class="lead">Calcula cuánto impuesto lleva un precio, o cuánto vale sin él.</p>
+<section class="tool">
+<div class="row"><label>Precio<input id="c" type="number" value="1000"></label><label>Impuesto (%)<input id="p" type="number" value="18" step="0.5"></label>
+<label>Operación<select id="o"><option value="a">Agregar impuesto</option><option value="q">Quitar impuesto (precio ya lo incluye)</option></select></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>Cómo agregar el impuesto</h2>
+<p>Multiplica el precio por (1 + tasa). Con un 18%: 1.000 × 1,18 = <b>1.180</b>.</p>
+<h2>Cómo quitar el impuesto</h2>
+<p>Si el precio ya incluye el impuesto, divide entre (1 + tasa): 1.180 ÷ 1,18 = 1.000. Ojo: no es lo mismo que restar el 18% del total.</p>
+<h2>Tasas habituales</h2>
+<p>Cada país tiene la suya: por ejemplo, el ITBIS en República Dominicana es del 18%, el IVA en México del 16% y en España del 21%. Comprueba siempre la tasa vigente para tu caso.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-horas.html"><h3>Calculadora de horas trabajadas</h3><p>Horas entre entrada y salida, con descanso y pago.</p></a><a class="card" href="calculadora-de-promedio.html"><h3>Calculadora de promedio</h3><p>Promedio simple o ponderado de notas y calificaciones.</p></a><a class="card" href="numero-aleatorio.html"><h3>Generador de números aleatorios</h3><p>Números al azar para sorteos, rifas y juegos.</p></a><a class="card" href="convertir-mayusculas-minusculas.html"><h3>Convertir mayúsculas y minúsculas</h3><p>Pasa tu texto a MAYÚSCULAS, minúsculas o Tipo Título.</p></a><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f=n=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const c=+$('c').value,p=+$('p').value/100;let base,tot;
+ if($('o').value==='a'){base=c;tot=c*(1+p)}else{tot=c;base=c/(1+p)}
+ $('r').innerHTML=`Sin impuesto: ${f(base)} · Impuesto: ${f(tot-base)}<br>Con impuesto: <strong>${f(tot)}</strong>`}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
