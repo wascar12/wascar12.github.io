@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversor de Unidades: Longitud, Peso y Temperatura | CalculaFácil</title>
+<meta name="description" content="Convierte unidades de longitud (metros, pies, pulgadas, millas), peso (kilos, libras, onzas) y temperatura (°C, °F, K).">
+<link rel="canonical" href="https://wascar12.github.io/conversor-de-unidades.html">
+<meta property="og:title" content="Conversor de Unidades: Longitud, Peso y Temperatura"><meta property="og:description" content="Convierte unidades de longitud (metros, pies, pulgadas, millas), peso (kilos, libras, onzas) y temperatura (°C, °F, K)."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/conversor-de-unidades.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Conversor de unidades</h1><p class="lead">Convierte al instante entre las unidades de medida más usadas.</p>
+<section class="tool">
+<div class="row"><label>Tipo<select id="t"><option value="L">Longitud</option><option value="P">Peso</option><option value="T">Temperatura</option></select></label><label>Valor<input id="v" type="number" value="1"></label></div>
+<div class="row"><label>De<select id="a"></select></label><label>A<select id="b"></select></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>Equivalencias útiles</h2>
+<table><tr><th>Unidad</th><th>Equivale a</th></tr><tr><td>1 pulgada</td><td>2,54 cm</td></tr><tr><td>1 pie</td><td>30,48 cm</td></tr><tr><td>1 milla</td><td>1,609 km</td></tr><tr><td>1 libra</td><td>453,6 g</td></tr><tr><td>1 kilogramo</td><td>2,205 libras</td></tr></table>
+<h2>Celsius a Fahrenheit</h2>
+<p>°F = °C × 9/5 + 32. Por ejemplo, 30 °C son 86 °F. Para pasar de Fahrenheit a Celsius: °C = (°F − 32) × 5/9.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-propinas.html"><h3>Calculadora de propinas</h3><p>Calcula la propina y cuánto paga cada persona.</p></a><a class="card" href="calculadora-de-impuestos.html"><h3>Calculadora de IVA / ITBIS</h3><p>Agrega o quita el impuesto (IVA, ITBIS) de un precio.</p></a><a class="card" href="calculadora-de-horas.html"><h3>Calculadora de horas trabajadas</h3><p>Horas entre entrada y salida, con descanso y pago.</p></a><a class="card" href="calculadora-de-promedio.html"><h3>Calculadora de promedio</h3><p>Promedio simple o ponderado de notas y calificaciones.</p></a><a class="card" href="numero-aleatorio.html"><h3>Generador de números aleatorios</h3><p>Números al azar para sorteos, rifas y juegos.</p></a><a class="card" href="convertir-mayusculas-minusculas.html"><h3>Convertir mayúsculas y minúsculas</h3><p>Pasa tu texto a MAYÚSCULAS, minúsculas o Tipo Título.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const U={L:{'Metros':1,'Kilómetros':1000,'Centímetros':.01,'Milímetros':.001,'Pulgadas':.0254,'Pies':.3048,'Yardas':.9144,'Millas':1609.344},P:{'Kilogramos':1,'Gramos':.001,'Libras':.45359237,'Onzas':.028349523,'Toneladas':1000},T:{'Celsius':0,'Fahrenheit':0,'Kelvin':0}};
+const toC={Celsius:x=>x,Fahrenheit:x=>(x-32)*5/9,Kelvin:x=>x-273.15},fromC={Celsius:x=>x,Fahrenheit:x=>x*9/5+32,Kelvin:x=>x+273.15};
+function fill(){const k=Object.keys(U[$('t').value]);['a','b'].forEach((s,j)=>{$(s).innerHTML=k.map(x=>`<option>${x}</option>`).join('');$(s).selectedIndex=Math.min(j,k.length-1)});calc()}
+function calc(){const t=$('t').value,v=+$('v').value,a=$('a').value,b=$('b').value;
+ const x=t==='T'?fromC[b](toC[a](v)):v*U[t][a]/U[t][b];$('r').innerHTML=`${v.toLocaleString('es')} ${a} = <strong>${x.toLocaleString('es',{maximumFractionDigits:6})}</strong> ${b}`}
+$('t').addEventListener('input',fill);['v','a','b'].forEach(i=>$(i).addEventListener('input',calc));fill();
+</script>
+</body></html>
