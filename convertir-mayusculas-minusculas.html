@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertir Texto a Mayúsculas, Minúsculas y Tipo Título | CalculaFácil</title>
+<meta name="description" content="Convierte cualquier texto a MAYÚSCULAS, minúsculas, Tipo Título o Tipo oración con un clic y cópialo.">
+<link rel="canonical" href="https://wascar12.github.io/convertir-mayusculas-minusculas.html">
+<meta property="og:title" content="Convertir Texto a Mayúsculas, Minúsculas y Tipo Título"><meta property="og:description" content="Convierte cualquier texto a MAYÚSCULAS, minúsculas, Tipo Título o Tipo oración con un clic y cópialo."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/convertir-mayusculas-minusculas.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Convertir mayúsculas y minúsculas</h1><p class="lead">Pega tu texto y elige el formato. Todo se hace en tu navegador.</p>
+<section class="tool">
+<textarea id="t" placeholder="Escribe o pega tu texto aquí...">hola mundo. esto es un ejemplo.</textarea>
+<div class="row" style="margin-top:12px"><button data-m="U">MAYÚSCULAS</button><button data-m="L">minúsculas</button><button data-m="T">Tipo Título</button><button data-m="S">Tipo oración</button><button id="cp">Copiar</button></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>¿Cuándo usar cada formato?</h2>
+<ul><li><b>MAYÚSCULAS:</b> títulos cortos y avisos. Evítalas en textos largos: se leen peor.</li><li><b>Tipo Título:</b> cada palabra empieza en mayúscula; común en títulos en inglés.</li><li><b>Tipo oración:</b> solo la primera letra de cada frase; es la norma en español.</li></ul>
+<h2>Privacidad</h2>
+<p>La conversión se hace en tu navegador. Tu texto no se envía a ningún sitio.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a><a class="card" href="calculadora-imc.html"><h3>Calculadora de IMC</h3><p>Calcula tu índice de masa corporal y su clasificación.</p></a><a class="card" href="interes-compuesto.html"><h3>Calculadora de interés compuesto</h3><p>Simula el crecimiento de un ahorro con aportes mensuales.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const F={U:s=>s.toLocaleUpperCase('es'),L:s=>s.toLocaleLowerCase('es'),T:s=>s.toLocaleLowerCase('es').replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('es')),
+ S:s=>s.toLocaleLowerCase('es').replace(/(^\s*|[.!?¡¿]\s+)(\p{L})/gu,(m,a,b)=>a+b.toLocaleUpperCase('es'))};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{$('t').value=F[b.dataset.m]($('t').value)});
+$('cp').onclick=()=>{navigator.clipboard.writeText($('t').value);$('cp').textContent='¡Copiado!';setTimeout(()=>$('cp').textContent='Copiar',1500)};
+</script>
+</body></html>
