@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Propinas y para Dividir la Cuenta | CalculaFácil</title>
+<meta name="description" content="Calcula la propina de un restaurante y divide la cuenta entre varias personas en segundos.">
+<link rel="canonical" href="https://wascar12.github.io/calculadora-de-propinas.html">
+<meta property="og:title" content="Calculadora de Propinas y para Dividir la Cuenta"><meta property="og:description" content="Calcula la propina de un restaurante y divide la cuenta entre varias personas en segundos."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/calculadora-de-propinas.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de propinas</h1><p class="lead">Saca la propina y reparte la cuenta entre amigos sin complicaciones.</p>
+<section class="tool">
+<div class="row"><label>Total de la cuenta<input id="c" type="number" value="1500"></label><label>Propina (%)<input id="p" type="number" value="10"></label><label>Personas<input id="n" type="number" value="3" min="1"></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>¿Cuánta propina se deja?</h2>
+<p>Depende del país. En muchos países de Latinoamérica lo habitual es entre el 10% y el 15%. En algunos lugares la propina ya viene incluida en la cuenta como "cargo por servicio", así que revisa la factura antes de añadir más.</p>
+<h2>Cómo calcularla de cabeza</h2>
+<p>Para el 10%, mueve la coma un lugar a la izquierda: 1.500 → 150. Para el 15%, suma la mitad de eso: 150 + 75 = 225.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-impuestos.html"><h3>Calculadora de IVA / ITBIS</h3><p>Agrega o quita el impuesto (IVA, ITBIS) de un precio.</p></a><a class="card" href="calculadora-de-horas.html"><h3>Calculadora de horas trabajadas</h3><p>Horas entre entrada y salida, con descanso y pago.</p></a><a class="card" href="calculadora-de-promedio.html"><h3>Calculadora de promedio</h3><p>Promedio simple o ponderado de notas y calificaciones.</p></a><a class="card" href="numero-aleatorio.html"><h3>Generador de números aleatorios</h3><p>Números al azar para sorteos, rifas y juegos.</p></a><a class="card" href="convertir-mayusculas-minusculas.html"><h3>Convertir mayúsculas y minúsculas</h3><p>Pasa tu texto a MAYÚSCULAS, minúsculas o Tipo Título.</p></a><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f=n=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const c=+$('c').value,p=c*$('p').value/100,n=Math.max(1,Math.round(+$('n').value||1));
+ $('r').innerHTML=`Propina: ${f(p)} · Total: ${f(c+p)}<br>Cada persona paga: <strong>${f((c+p)/n)}</strong>`}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
