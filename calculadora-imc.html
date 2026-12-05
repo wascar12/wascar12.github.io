@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de IMC (Índice de Masa Corporal) Online | CalculaFácil</title>
+<meta name="description" content="Calcula tu índice de masa corporal con tu peso y altura y conoce en qué rango te encuentras según la OMS.">
+<link rel="canonical" href="https://wascar12.github.io/calculadora-imc.html">
+<meta property="og:title" content="Calculadora de IMC (Índice de Masa Corporal) Online"><meta property="og:description" content="Calcula tu índice de masa corporal con tu peso y altura y conoce en qué rango te encuentras según la OMS."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/calculadora-imc.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de IMC</h1><p class="lead">Introduce tu peso y tu altura para conocer tu IMC.</p>
+<section class="tool">
+<div class="row"><label>Peso (kg)<input id="p" type="number" value="70" step="0.1"></label><label>Altura (cm)<input id="a" type="number" value="170"></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>Cómo se calcula el IMC</h2>
+<p>IMC = peso (kg) ÷ altura² (m). Por ejemplo, 70 kg y 1,70 m: 70 ÷ (1,70 × 1,70) = <b>24,2</b>.</p>
+<h2>Clasificación según la OMS (adultos)</h2>
+<table><tr><th>IMC</th><th>Clasificación</th></tr><tr><td>Menos de 18,5</td><td>Bajo peso</td></tr><tr><td>18,5 – 24,9</td><td>Peso normal</td></tr><tr><td>25 – 29,9</td><td>Sobrepeso</td></tr><tr><td>30 o más</td><td>Obesidad</td></tr></table>
+<p class="small">El IMC es una referencia general y no distingue entre masa muscular y grasa. No sustituye la valoración de un profesional de la salud. No es válido para niños ni embarazadas.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a><a class="card" href="interes-compuesto.html"><h3>Calculadora de interés compuesto</h3><p>Simula el crecimiento de un ahorro con aportes mensuales.</p></a><a class="card" href="contador-de-palabras.html"><h3>Contador de palabras y caracteres</h3><p>Palabras, caracteres, frases y tiempo de lectura de tu texto.</p></a><a class="card" href="generador-de-contrasenas.html"><h3>Generador de contraseñas seguras</h3><p>Crea contraseñas aleatorias y robustas en tu navegador.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f1=n=>n.toLocaleString('es',{minimumFractionDigits:1,maximumFractionDigits:1});
+function calc(){const p=+$('p').value,a=+$('a').value/100;if(!p||!a){$('r').textContent='Introduce peso y altura';return}
+ const i=p/(a*a),c=i<18.5?'Bajo peso':i<25?'Peso normal':i<30?'Sobrepeso':'Obesidad';
+ $('r').innerHTML=`Tu IMC es <strong>${f1(i)}</strong> → ${c}<br><span class="small">Rango de peso normal para tu altura: ${f1(18.5*a*a)} – ${f1(24.9*a*a)} kg</span>`}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
