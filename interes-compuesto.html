@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Interés Compuesto con Aportes Mensuales | CalculaFácil</title>
+<meta name="description" content="Simula cómo crece tu ahorro con interés compuesto y aportes mensuales. Calcula el capital final y los intereses ganados.">
+<link rel="canonical" href="https://wascar12.github.io/interes-compuesto.html">
+<meta property="og:title" content="Calculadora de Interés Compuesto con Aportes Mensuales"><meta property="og:description" content="Simula cómo crece tu ahorro con interés compuesto y aportes mensuales. Calcula el capital final y los intereses ganados."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/interes-compuesto.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de interés compuesto</h1><p class="lead">Descubre cuánto puede crecer un ahorro con el tiempo gracias al interés compuesto.</p>
+<section class="tool">
+<div class="row"><label>Capital inicial<input id="c" type="number" value="1000"></label><label>Aporte mensual<input id="m" type="number" value="100"></label></div>
+<div class="row"><label>Interés anual (%)<input id="i" type="number" value="6" step="0.1"></label><label>Años<input id="y" type="number" value="10"></label></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>¿Qué es el interés compuesto?</h2>
+<p>Es el interés que se calcula sobre el capital inicial <b>y</b> sobre los intereses acumulados. Con el tiempo, los intereses generan nuevos intereses y el crecimiento se acelera.</p>
+<h2>Fórmula</h2>
+<p>Sin aportes: Capital final = C × (1 + r/n)<sup>n·t</sup>, donde C es el capital, r el interés anual, n las capitalizaciones por año y t los años. Esta calculadora capitaliza mensualmente y suma el aporte al final de cada mes.</p>
+<p class="small">Resultados orientativos. No constituye asesoramiento financiero; los rendimientos reales pueden variar y no están garantizados.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a><a class="card" href="calculadora-imc.html"><h3>Calculadora de IMC</h3><p>Calcula tu índice de masa corporal y su clasificación.</p></a><a class="card" href="contador-de-palabras.html"><h3>Contador de palabras y caracteres</h3><p>Palabras, caracteres, frases y tiempo de lectura de tu texto.</p></a><a class="card" href="generador-de-contrasenas.html"><h3>Generador de contraseñas seguras</h3><p>Crea contraseñas aleatorias y robustas en tu navegador.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f=n=>n.toLocaleString('es',{maximumFractionDigits:2});
+function calc(){const c=+$('c').value,m=+$('m').value,r=+$('i').value/100/12,n=Math.round(+$('y').value*12);
+ let s=c;for(let k=0;k<n;k++)s=s*(1+r)+m;const ap=c+m*n;
+ $('r').innerHTML=`Capital final: <strong>${f(s)}</strong><br>Total aportado: ${f(ap)} · Intereses ganados: ${f(s-ap)}`}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
