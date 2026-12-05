@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Porcentajes Online Gratis | CalculaFácil</title>
+<meta name="description" content="Calcula porcentajes al instante: cuánto es el X% de un número, qué porcentaje representa una cantidad y aumentos o descuentos.">
+<link rel="canonical" href="https://wascar12.github.io/calculadora-de-porcentajes.html">
+<meta property="og:title" content="Calculadora de Porcentajes Online Gratis"><meta property="og:description" content="Calcula porcentajes al instante: cuánto es el X% de un número, qué porcentaje representa una cantidad y aumentos o descuentos."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/calculadora-de-porcentajes.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css">
+
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Calculadora de porcentajes</h1><p class="lead">Resuelve los cálculos de porcentaje más comunes en segundos, sin fórmulas.</p>
+<section class="tool">
+<div class="row"><label>¿Cuánto es el (%)<input id="a1" type="number" value="15"></label><label>de<input id="a2" type="number" value="200"></label></div>
+<div class="result" id="r1"></div>
+<hr style="border:0;border-top:1px solid var(--bd);margin:18px 0">
+<div class="row"><label>¿Qué porcentaje es<input id="b1" type="number" value="30"></label><label>de<input id="b2" type="number" value="120"></label></div>
+<div class="result" id="r2"></div>
+<hr style="border:0;border-top:1px solid var(--bd);margin:18px 0">
+<div class="row"><label>Precio original<input id="c1" type="number" value="500"></label><label>Porcentaje<input id="c2" type="number" value="20"></label>
+<label>Operación<select id="c3"><option value="-1">Descuento</option><option value="1">Aumento</option></select></label></div>
+<div class="result" id="r3"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>Cómo calcular un porcentaje</h2>
+<p>Para saber cuánto es un porcentaje de un número, multiplica el número por el porcentaje y divide entre 100. Por ejemplo, el 15% de 200 es 200 × 15 ÷ 100 = <b>30</b>.</p>
+<p>Para saber qué porcentaje representa una cantidad respecto a otra, divide la parte entre el total y multiplica por 100: 30 ÷ 120 × 100 = <b>25%</b>.</p>
+<h2>Cómo calcular un descuento</h2>
+<p>Calcula el porcentaje del precio y réstalo. Un producto de 500 con 20% de descuento: 500 × 20 ÷ 100 = 100, así que pagas <b>400</b>. Atajo: multiplica por (1 − 0,20) = 0,80.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Cómo saco el 10% de un número rápidamente?</summary><p>Mueve la coma un lugar a la izquierda: el 10% de 350 es 35.</p></details>
+<details><summary>¿Un aumento del 20% y luego un descuento del 20% me deja igual?</summary><p>No. 100 + 20% = 120, y 120 − 20% = 96. Los porcentajes se aplican sobre cantidades distintas.</p></details>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a><a class="card" href="calculadora-imc.html"><h3>Calculadora de IMC</h3><p>Calcula tu índice de masa corporal y su clasificación.</p></a><a class="card" href="interes-compuesto.html"><h3>Calculadora de interés compuesto</h3><p>Simula el crecimiento de un ahorro con aportes mensuales.</p></a><a class="card" href="contador-de-palabras.html"><h3>Contador de palabras y caracteres</h3><p>Palabras, caracteres, frases y tiempo de lectura de tu texto.</p></a><a class="card" href="generador-de-contrasenas.html"><h3>Generador de contraseñas seguras</h3><p>Crea contraseñas aleatorias y robustas en tu navegador.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+const f=n=>Number(n).toLocaleString('es',{maximumFractionDigits:2});
+function calc(){
+ const a1=+$('a1').value,a2=+$('a2').value; $('r1').innerHTML=`El ${f(a1)}% de ${f(a2)} es <strong>${f(a1*a2/100)}</strong>`;
+ const b1=+$('b1').value,b2=+$('b2').value; $('r2').innerHTML=b2?`${f(b1)} es el <strong>${f(b1/b2*100)}%</strong> de ${f(b2)}`:'Introduce un número distinto de 0';
+ const c1=+$('c1').value,c2=+$('c2').value,s=+$('c3').value,d=c1*c2/100;
+ $('r3').innerHTML=`${s<0?'Descuento':'Aumento'}: ${f(d)} → Precio final <strong>${f(c1+s*d)}</strong>`;
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));calc();
+</script>
+</body></html>
