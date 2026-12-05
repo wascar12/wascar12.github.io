@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generador de Números Aleatorios y Sorteos | CalculaFácil</title>
+<meta name="description" content="Genera números aleatorios entre un mínimo y un máximo, con o sin repetición. Ideal para sorteos y rifas.">
+<link rel="canonical" href="https://wascar12.github.io/numero-aleatorio.html">
+<meta property="og:title" content="Generador de Números Aleatorios y Sorteos"><meta property="og:description" content="Genera números aleatorios entre un mínimo y un máximo, con o sin repetición. Ideal para sorteos y rifas."><meta property="og:type" content="website"><meta property="og:url" content="https://wascar12.github.io/numero-aleatorio.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4840157827195775" crossorigin="anonymous"></script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="index.html">Calcula<span>Fácil</span></a>
+<nav><a href="index.html">Herramientas</a><a href="sobre-nosotros.html">Contacto</a></nav></div></header>
+<main><div class="wrap">
+<h1>Generador de números aleatorios</h1><p class="lead">Elige el rango y cuántos números quieres. Útil para sorteos, rifas o juegos.</p>
+<section class="tool">
+<div class="row"><label>Mínimo<input id="a" type="number" value="1"></label><label>Máximo<input id="b" type="number" value="100"></label><label>Cantidad<input id="n" type="number" value="1" min="1" max="1000"></label></div>
+<div class="row"><label style="flex-direction:row;align-items:center;gap:8px"><input id="u" type="checkbox" checked style="width:auto;margin:0"> Sin repetir</label><button id="g">Generar</button></div>
+<div class="result" id="r"></div>
+</section>
+<div class="ad"></div>
+<article>
+<h2>¿Cómo hacer un sorteo justo?</h2>
+<p>Numera a los participantes (por ejemplo del 1 al 50), pon ese rango, elige cuántos ganadores quieres y marca "Sin repetir" para que nadie gane dos veces.</p>
+<h2>¿Son realmente aleatorios?</h2>
+<p>Se generan con <code>crypto.getRandomValues</code>, el generador criptográfico del navegador, mucho más impredecible que los métodos básicos.</p>
+</article>
+<div class="ad"></div>
+<h2>Otras herramientas</h2><div class="grid"><a class="card" href="convertir-mayusculas-minusculas.html"><h3>Convertir mayúsculas y minúsculas</h3><p>Pasa tu texto a MAYÚSCULAS, minúsculas o Tipo Título.</p></a><a class="card" href="calculadora-de-porcentajes.html"><h3>Calculadora de porcentajes</h3><p>Saca el % de un número, descuentos, aumentos y qué porcentaje es una cantidad.</p></a><a class="card" href="regla-de-tres.html"><h3>Calculadora de regla de tres</h3><p>Encuentra el valor desconocido con regla de tres directa o inversa.</p></a><a class="card" href="calculadora-de-edad.html"><h3>Calculadora de edad</h3><p>Tu edad exacta en años, meses y días y cuánto falta para tu cumpleaños.</p></a><a class="card" href="dias-entre-fechas.html"><h3>Días entre dos fechas</h3><p>Cuenta días naturales y hábiles entre dos fechas.</p></a><a class="card" href="calculadora-imc.html"><h3>Calculadora de IMC</h3><p>Calcula tu índice de masa corporal y su clasificación.</p></a></div>
+</div></main>
+<footer><div class="wrap">
+<a href="index.html">Inicio</a><a href="privacidad.html">Política de privacidad</a><a href="sobre-nosotros.html">Sobre nosotros y contacto</a>
+<p>© 2026 CalculaFácil. Herramientas gratuitas. Los resultados son orientativos.</p>
+</div></footer>
+<script>const $=id=>document.getElementById(id);
+function rnd(k){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%k}
+function gen(){let a=Math.ceil(+$('a').value),b=Math.floor(+$('b').value);if(a>b)[a,b]=[b,a];const k=b-a+1,n=Math.min(1000,Math.max(1,+$('n').value||1)),u=$('u').checked;
+ if(u&&n>k){$('r').textContent=`Solo hay ${k} números posibles en ese rango`;return}const s=new Set(),o=[];
+ while(o.length<n){const x=a+rnd(k);if(u){if(s.has(x))continue;s.add(x)}o.push(x)}$('r').innerHTML=`<strong>${o.join(', ')}</strong>`}
+$('g').onclick=gen;gen();
+</script>
+</body></html>
